@@ -1,4 +1,7 @@
-Flask>=3.1.0,<4.0.0
-gunicorn>=23.0.0,<24.0.0
-requests>=2.32.0,<3.0.0
-python-dotenv>=1.0.0,<2.0.0
+requests
+requests[socks]
+configparser
+random-user-agent
+emailtools
+bs4
+phonenumbers

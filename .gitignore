@@ -1,8 +1,0 @@
-__pycache__/
-*.py[cod]
-*.db
-.env
-data/
-venv/
-.venv/
-*.log
