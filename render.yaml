@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: franciumxd-reporter
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --worker-class gthread --workers 1 --threads 8 --bind 0.0.0.0:$PORT --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: LOG_LEVEL
+        value: INFO
+      - key: REPORT_COOLDOWN_SECONDS
+        value: "30"
+      - key: MAX_REPORTS_PER_HOUR
+        value: "20"
+      - key: DEDUP_WINDOW_SECONDS
+        value: "3600"
+      - key: OPERATOR_API_KEY
+        sync: false
+      - key: SUPPORT_ENDPOINT_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_MOD_CHAT_ID
+        sync: false
+      - key: REPORT_WEBHOOK_URL
+        sync: false
