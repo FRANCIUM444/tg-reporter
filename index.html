@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Nexus Pro — The Ultimate Telegram Reporting Engine" />
-<title>Nexus Pro — Ultra Premium Dashboard</title>
+<meta name="description" content="FranciumXD — Authorized Telegram Reporting Portal" />
+<title>FranciumXD — Authorized Reporting Dashboard</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -515,6 +515,87 @@ body {
   .input-group { min-width: 100%; }
   .btn { width: 100%; justify-content: center; }
 }
+
+.hidden { display: none !important; }
+
+.form-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+textarea.input-field {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.auth-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(6, 182, 212, 0.06);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.auth-check input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.package-box {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.package-pre {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 16px 0;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 </style>
 </head>
 <body>
@@ -529,7 +610,7 @@ body {
 <!-- MOBILE HEADER -->
 <div class="mobile-header">
   <div class="mobile-logo">
-    <i class="fa-solid fa-bolt"></i> NEXUS
+    <i class="fa-solid fa-bolt"></i> FRANCIUMXD
   </div>
   <button class="menu-btn" id="openMenuBtn">
     <i class="fa-solid fa-bars"></i>
@@ -546,7 +627,7 @@ body {
     <div class="sidebar-header">
       <div style="display:flex; align-items:center; gap:12px;">
         <div class="logo-box"><i class="fa-solid fa-bolt"></i></div>
-        <div class="logo-text">NEXUS</div>
+        <div class="logo-text" style="font-size:19px;">FRANCIUMXD</div>
       </div>
       <button class="close-btn" id="closeMenuBtn"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -557,15 +638,15 @@ body {
         <i class="fa-solid fa-chart-pie"></i> Dashboard
       </a>
       <a class="nav-item" data-page="engine">
-        <i class="fa-solid fa-microchip"></i> Engine Control
+        <i class="fa-solid fa-shield-halved"></i> Report Console
       </a>
       <a class="nav-item" data-page="history">
-        <i class="fa-solid fa-clock-rotate-left"></i> System Logs
+        <i class="fa-solid fa-clock-rotate-left"></i> Audit Logs
       </a>
       
       <div class="nav-label">Terminal</div>
       <a class="nav-item" data-page="settings">
-        <i class="fa-solid fa-sliders"></i> Settings
+        <i class="fa-solid fa-sliders"></i> Configuration
       </a>
       <a class="nav-item" data-page="docs">
         <i class="fa-solid fa-code"></i> API Docs
@@ -574,10 +655,10 @@ body {
     
     <div class="sidebar-footer">
       <div class="user-box">
-        <div class="user-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+        <div class="user-avatar"><i class="fa-solid fa-user-check"></i></div>
         <div>
-          <div class="user-name">OPERATOR</div>
-          <div class="user-plan">LEVEL 99</div>
+          <div class="user-name">FRANCIUMXD</div>
+          <div class="user-plan">AUTHORIZED</div>
         </div>
       </div>
     </div>
@@ -602,17 +683,17 @@ body {
         
         <div class="hero-content">
           <div class="hero-badge">
-            <i class="fa-solid fa-circle" style="font-size:8px;"></i> System Online
+            <i class="fa-solid fa-circle" style="font-size:8px;"></i> FranciumXD Online
           </div>
           <h1 class="hero-title">
-            Orbital <span class="gradient">Reporting</span><br/>Network
+            FranciumXD <span class="gradient">Reporting</span><br/>Portal
           </h1>
           <p class="hero-desc">
-            Deploy high-velocity data packets across the global grid. Powered by advanced proxy tunneling and stealth routing.
+            Prepare, review, and dispatch single-target, user-authorized Telegram abuse reports with full validation, rate limits, and audit logging.
           </p>
           <div style="display:flex; gap:16px; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="switchPage('engine')">
-              <i class="fa-solid fa-rocket"></i> Initiate
+              <i class="fa-solid fa-paper-plane"></i> Create Report
             </button>
             <button class="btn btn-secondary" onclick="switchPage('docs')">
               <i class="fa-solid fa-terminal"></i> Docs
@@ -623,15 +704,15 @@ body {
       
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label"><i class="fa-solid fa-crosshairs"></i> Lock-on Target</div>
+          <div class="stat-label"><i class="fa-solid fa-crosshairs"></i> Last Target</div>
           <div class="stat-value" id="statTarget">—</div>
         </div>
         <div class="stat-card c-success">
-          <div class="stat-label"><i class="fa-solid fa-satellite"></i> Packets Sent</div>
+          <div class="stat-label"><i class="fa-solid fa-circle-check"></i> Authorized Reports</div>
           <div class="stat-value" id="statSuccess">0</div>
         </div>
         <div class="stat-card c-danger">
-          <div class="stat-label"><i class="fa-solid fa-triangle-exclamation"></i> Dropped</div>
+          <div class="stat-label"><i class="fa-solid fa-triangle-exclamation"></i> Rejected / Errors</div>
           <div class="stat-value" id="statError">0</div>
         </div>
         <div class="stat-card c-warning">
@@ -641,40 +722,104 @@ body {
       </div>
     </div>
     
-    <!-- ENGINE PAGE -->
+    <!-- REPORT CONSOLE PAGE -->
     <div class="page-view hidden" id="page-engine">
       <div style="margin-bottom:40px;">
-        <h1 style="font-size:32px; font-weight:900; text-transform:uppercase;">Engine Control</h1>
-        <p style="color:var(--text-muted); margin-top:8px;">Configure targets and launch the orbital sequence.</p>
+        <h1 style="font-size:32px; font-weight:900; text-transform:uppercase;">Report Console</h1>
+        <p style="color:var(--text-muted); margin-top:8px;">Validate target details, confirm authorization, and dispatch or export an official report package.</p>
       </div>
       
       <div class="control-panel">
-        <div class="input-group">
-          <label class="input-label">Target Coordinates</label>
-          <input type="text" class="input-field" id="targetInput" placeholder="e.g. @username or t.me/username" />
+        <div class="form-grid">
+          <div class="input-group">
+            <label class="input-label" for="targetInput">Target Handle or t.me Link</label>
+            <input type="text" class="input-field" id="targetInput" placeholder="e.g. @username or https://t.me/username" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="categorySelect">Violation Category</label>
+            <select class="input-field" id="categorySelect">
+              <option value="spam">Unsolicited Spam or Bulk Messaging</option>
+              <option value="scam_phishing">Scam, Fraud, or Phishing</option>
+              <option value="impersonation">Account or Brand Impersonation</option>
+              <option value="harassment">Harassment or Targeted Abuse</option>
+              <option value="malware">Malicious Links or Malware Distribution</option>
+              <option value="copyright">Copyright or Intellectual Property Infringement</option>
+              <option value="other">Other Terms of Service Violation</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="reporterEmail">Authorizing Reporter Email</label>
+            <input type="email" class="input-field" id="reporterEmail" placeholder="you@domain.com" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="reporterName">Reporter Name (Optional)</label>
+            <input type="text" class="input-field" id="reporterName" placeholder="Operator or Organization Name" />
+          </div>
+          <div class="input-group full-width">
+            <label class="input-label" for="evidenceUrl">Evidence Message URL (Optional)</label>
+            <input type="url" class="input-field" id="evidenceUrl" placeholder="https://t.me/username/123" />
+          </div>
+          <div class="input-group full-width">
+            <label class="input-label" for="detailsInput">Evidence &amp; Violation Description</label>
+            <textarea class="input-field" id="detailsInput" placeholder="Describe the observed violation clearly (minimum 15 characters)..."></textarea>
+          </div>
+          <div class="input-group full-width hidden" id="operatorKeyGroup">
+            <label class="input-label" for="operatorKeyInput">Operator Access Key</label>
+            <input type="password" class="input-field" id="operatorKeyInput" placeholder="Enter configured OPERATOR_API_KEY" />
+          </div>
+          <div class="input-group full-width">
+            <label class="auth-check" for="authConfirmCheckbox">
+              <input type="checkbox" id="authConfirmCheckbox" />
+              <span>I confirm this single-target report is accurate, submitted under my explicit authorization, and intended for legitimate moderation or official Telegram Trust &amp; Safety escalation.</span>
+            </label>
+          </div>
         </div>
-        <button class="btn btn-primary" id="startBtn">
-          <i class="fa-solid fa-play"></i> Engage
-        </button>
-        <button class="btn btn-danger" id="stopBtn">
-          <i class="fa-solid fa-power-off"></i> Abort
-        </button>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; width:100%;">
+          <button class="btn btn-secondary" id="previewBtn" type="button">
+            <i class="fa-solid fa-eye"></i> Preview Package
+          </button>
+          <button class="btn btn-primary" id="submitBtn" type="button">
+            <i class="fa-solid fa-paper-plane"></i> Submit Authorized Report
+          </button>
+        </div>
+      </div>
+
+      <div class="package-box hidden" id="reportResultPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:20px; font-weight:800;" id="resultTitle">Prepared Report Package</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin-top:4px;" id="resultSubtitle"></p>
+          </div>
+          <span class="badge-live" id="resultBadge"><span class="dot"></span> READY</span>
+        </div>
+        <pre class="package-pre" id="resultPackageText"></pre>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="copyPackageBtn" type="button">
+            <i class="fa-solid fa-copy"></i> Copy Report Text
+          </button>
+          <a class="btn btn-primary" id="officialSupportLink" href="https://telegram.org/support" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Telegram Support
+          </a>
+          <a class="btn btn-secondary" id="officialMailtoLink" href="mailto:abuse@telegram.org" style="text-decoration:none;">
+            <i class="fa-solid fa-envelope"></i> Email abuse@telegram.org
+          </a>
+        </div>
       </div>
       
       <div class="terminal">
         <div class="terminal-header">
           <div class="terminal-title">
-            <i class="fa-solid fa-terminal"></i> Data Stream
+            <i class="fa-solid fa-terminal"></i> Audit Stream
             <span class="badge-live"><span class="dot"></span> LIVE</span>
           </div>
           <div style="font-size:13px; color:var(--text-muted); font-family:'JetBrains Mono';">
-            LOGS: <span id="logCount">0</span>
+            EVENTS: <span id="logCount">0</span>
           </div>
         </div>
         <div class="terminal-body" id="terminalBody">
           <div class="empty-state" id="emptyState">
             <i class="fa-solid fa-satellite-dish"></i>
-            <span>STANDBY MODE</span>
+            <span>CONNECTING TO AUDIT STREAM</span>
           </div>
         </div>
       </div>
@@ -682,40 +827,48 @@ body {
     
     <!-- HISTORY PAGE -->
     <div class="page-view hidden" id="page-history">
-      <h1 style="font-size:32px; font-weight:900; margin-bottom:8px; text-transform:uppercase;">System Logs</h1>
-      <p style="color:var(--text-muted); margin-bottom:40px;">Historical archive of previous operations.</p>
-      
-      <div style="background:var(--bg-glass); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:var(--radius-xl); padding:80px 20px; text-align:center;">
-        <i class="fa-solid fa-box-open" style="font-size:56px; color:var(--text-dark); margin-bottom:24px;"></i>
-        <p style="color:var(--text-muted); font-size:18px;">No historical data found.</p>
-        <button class="btn btn-primary" style="margin-top:24px;" onclick="switchPage('engine')">
-          <i class="fa-solid fa-plus"></i> New Operation
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:32px;">
+        <div>
+          <h1 style="font-size:32px; font-weight:900; margin-bottom:8px; text-transform:uppercase;">Audit Logs</h1>
+          <p style="color:var(--text-muted);">Recorded history of user-authorized report submissions.</p>
+        </div>
+        <button class="btn btn-secondary" id="refreshHistoryBtn" type="button">
+          <i class="fa-solid fa-rotate"></i> Refresh
         </button>
+      </div>
+      
+      <div id="historyContainer">
+        <div style="background:var(--bg-glass); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:var(--radius-xl); padding:80px 20px; text-align:center;">
+          <i class="fa-solid fa-box-open" style="font-size:56px; color:var(--text-dark); margin-bottom:24px;"></i>
+          <p style="color:var(--text-muted); font-size:18px;">No historical data found.</p>
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="switchPage('engine')">
+            <i class="fa-solid fa-plus"></i> New Authorized Report
+          </button>
+        </div>
       </div>
     </div>
     
     <!-- SETTINGS PAGE -->
     <div class="page-view hidden" id="page-settings">
-      <h1 style="font-size:32px; font-weight:900; margin-bottom:8px; text-transform:uppercase;">Terminal Config</h1>
-      <p style="color:var(--text-muted); margin-bottom:40px;">Adjust core parameters for the engine.</p>
+      <h1 style="font-size:32px; font-weight:900; margin-bottom:8px; text-transform:uppercase;">Runtime Configuration</h1>
+      <p style="color:var(--text-muted); margin-bottom:40px;">Live environment-driven policy and integration status.</p>
       
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px;">
         <div class="stat-card">
-          <div class="stat-label"><i class="fa-solid fa-tachometer-alt"></i> Power Mode</div>
-          <select class="input-field" style="margin-top:12px;">
-            <option>Overdrive (Max Speed)</option>
-            <option>Balanced (Stealth)</option>
-            <option>Eco (Low Resource)</option>
-          </select>
+          <div class="stat-label"><i class="fa-brands fa-telegram"></i> Telegram Bot Forwarding</div>
+          <div class="stat-value" style="font-size:24px;" id="cfgTelegramBot">Checking...</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label"><i class="fa-solid fa-network-wired"></i> Node Region</div>
-          <select class="input-field" style="margin-top:12px;">
-            <option>Auto-Route (Global)</option>
-            <option>US-East</option>
-            <option>EU-West</option>
-            <option>Asia-Pacific</option>
-          </select>
+          <div class="stat-label"><i class="fa-solid fa-share-nodes"></i> Moderation Webhook</div>
+          <div class="stat-value" style="font-size:24px;" id="cfgWebhook">Checking...</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i class="fa-solid fa-key"></i> Operator Access Key</div>
+          <div class="stat-value" style="font-size:24px;" id="cfgOperatorKey">Checking...</div>
+        </div>
+        <div class="stat-card c-warning">
+          <div class="stat-label"><i class="fa-solid fa-gauge-high"></i> Rate Limits</div>
+          <div class="stat-value" style="font-size:24px;" id="cfgRateLimit">Checking...</div>
         </div>
       </div>
     </div>
@@ -723,16 +876,23 @@ body {
     <!-- DOCS PAGE -->
     <div class="page-view hidden" id="page-docs">
       <h1 style="font-size:32px; font-weight:900; margin-bottom:8px; text-transform:uppercase;">API Reference</h1>
-      <p style="color:var(--text-muted); margin-bottom:40px;">Integrate the Nexus engine into your systems.</p>
+      <p style="color:var(--text-muted); margin-bottom:40px;">REST and SSE endpoints exposed by the FranciumXD Flask backend.</p>
       
       <div style="background:var(--bg-glass); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:var(--radius-xl); padding:40px;">
-        <h2 style="font-size:20px; margin-bottom:16px; color:var(--accent-cyan); font-family:'JetBrains Mono';">GET /?command=/start</h2>
-        <p style="color:var(--text-muted); margin-bottom:20px;">Initiates the reporting sequence for a target.</p>
-        <pre style="background:rgba(0,0,0,0.6); padding:20px; border-radius:var(--radius-md); overflow-x:auto; font-family:'JetBrains Mono'; font-size:14px; color:var(--success); border:1px solid var(--border);">/?link=username&command=/start</pre>
-        
-        <h2 style="font-size:20px; margin:32px 0 16px; color:var(--accent-cyan); font-family:'JetBrains Mono';">GET /?command=/stop</h2>
-        <p style="color:var(--text-muted); margin-bottom:20px;">Stops the running engine.</p>
-        <pre style="background:rgba(0,0,0,0.6); padding:20px; border-radius:var(--radius-md); overflow-x:auto; font-family:'JetBrains Mono'; font-size:14px; color:var(--danger); border:1px solid var(--border);">/?command=/stop</pre>
+        <h2 style="font-size:20px; margin-bottom:12px; color:var(--accent-cyan); font-family:'JetBrains Mono';">GET /health</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Render health-check endpoint returning service uptime and active integration flags.</p>
+        <pre style="background:rgba(0,0,0,0.6); padding:20px; border-radius:var(--radius-md); overflow-x:auto; font-family:'JetBrains Mono'; font-size:14px; color:var(--success); border:1px solid var(--border);">GET /health</pre>
+
+        <h2 style="font-size:20px; margin:28px 0 12px; color:var(--accent-cyan); font-family:'JetBrains Mono';">POST /api/reports/preview</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Validates input fields and returns a formatted official report package without recording a submission.</p>
+        <pre style="background:rgba(0,0,0,0.6); padding:20px; border-radius:var(--radius-md); overflow-x:auto; font-family:'JetBrains Mono'; font-size:14px; color:var(--accent-cyan); border:1px solid var(--border);">{ "target": "@example_user", "category": "spam", "reporter_email": "you@domain.com", "details": "..." }</pre>
+
+        <h2 style="font-size:20px; margin:28px 0 12px; color:var(--accent-cyan); font-family:'JetBrains Mono';">POST /api/reports/submit</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Records a user-authorized report (requires <code>authorized: true</code>) and forwards to configured Telegram/Webhook channels.</p>
+        <pre style="background:rgba(0,0,0,0.6); padding:20px; border-radius:var(--radius-md); overflow-x:auto; font-family:'JetBrains Mono'; font-size:14px; color:var(--success); border:1px solid var(--border);">{ "target": "@example_user", "category": "scam_phishing", "reporter_email": "you@domain.com", "details": "...", "authorized": true }</pre>
+
+        <h2 style="font-size:20px; margin:28px 0 12px; color:var(--accent-cyan); font-family:'JetBrains Mono';">GET /api/reports &amp; GET /api/stream</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Retrieve recorded audit history and subscribe to live SSE metrics/events.</p>
       </div>
     </div>
     
@@ -818,10 +978,12 @@ function showToast(message, type = 'success') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-  toast.innerHTML = `
-    <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i>
-    <span>${message}</span>
-  `;
+  const icon = document.createElement('i');
+  icon.className = `fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}`;
+  const span = document.createElement('span');
+  span.textContent = message;
+  toast.appendChild(icon);
+  toast.appendChild(span);
   container.appendChild(toast);
   setTimeout(() => {
     toast.style.animation = 'fadeIn 0.3s reverse';
@@ -830,13 +992,33 @@ function showToast(message, type = 'success') {
 }
 
 /* =========================================================
-   5. ENGINE API LOGIC
+   5. AUTHORIZED REPORTING API & AUDIT STREAM LOGIC
    ========================================================= */
-const startBtn = document.getElementById('startBtn');
-const stopBtn = document.getElementById('stopBtn');
 const targetInput = document.getElementById('targetInput');
+const categorySelect = document.getElementById('categorySelect');
+const reporterEmailInput = document.getElementById('reporterEmail');
+const reporterNameInput = document.getElementById('reporterName');
+const evidenceUrlInput = document.getElementById('evidenceUrl');
+const detailsInput = document.getElementById('detailsInput');
+const operatorKeyGroup = document.getElementById('operatorKeyGroup');
+const operatorKeyInput = document.getElementById('operatorKeyInput');
+const authConfirmCheckbox = document.getElementById('authConfirmCheckbox');
+
+const previewBtn = document.getElementById('previewBtn');
+const submitBtn = document.getElementById('submitBtn');
+const reportResultPanel = document.getElementById('reportResultPanel');
+const resultTitle = document.getElementById('resultTitle');
+const resultSubtitle = document.getElementById('resultSubtitle');
+const resultBadge = document.getElementById('resultBadge');
+const resultPackageText = document.getElementById('resultPackageText');
+const copyPackageBtn = document.getElementById('copyPackageBtn');
+const officialSupportLink = document.getElementById('officialSupportLink');
+const officialMailtoLink = document.getElementById('officialMailtoLink');
+
 const terminalBody = document.getElementById('terminalBody');
 const emptyState = document.getElementById('emptyState');
+const historyContainer = document.getElementById('historyContainer');
+const refreshHistoryBtn = document.getElementById('refreshHistoryBtn');
 
 let lastSeq = 0;
 let autoScroll = true;
@@ -862,26 +1044,33 @@ function applyStats(data) {
   const ss = document.getElementById('statSuccess');
   const se = document.getElementById('statError');
   const su = document.getElementById('statUptime');
-  
-  if (st) st.textContent = data.target || '—';
-  if (ss) ss.textContent = data.success_count;
-  if (se) se.textContent = data.error_count;
-  if (su) su.textContent = fmtUptime(data.uptime_seconds);
-  
+
+  if (st) st.textContent = data.target ? '@' + data.target : '—';
+  if (ss) ss.textContent = data.success_count ?? 0;
+  if (se) se.textContent = data.error_count ?? 0;
+  if (su) su.textContent = fmtUptime(data.uptime_seconds ?? 0);
+
   if (data.recent_logs && data.recent_logs.length > 0 && terminalBody) {
-    if (emptyState) emptyState.remove();
+    if (emptyState && emptyState.parentNode) emptyState.remove();
     data.recent_logs.forEach(entry => {
       if (entry.id <= lastSeq) return;
       lastSeq = entry.id;
       const line = document.createElement('div');
       line.className = 'terminal-line';
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'line-time';
+      timeSpan.textContent = `[${fmtTime(entry.timestamp)}]`;
+
+      const textSpan = document.createElement('span');
       let cls = 'info';
       if (entry.log.includes('SUCCESS')) cls = 'ok';
       else if (entry.log.includes('ERROR') || entry.log.includes('FAILED')) cls = 'err';
-      line.innerHTML = `
-        <span class="line-time">[${fmtTime(entry.timestamp)}]</span>
-        <span class="line-text ${cls}">${entry.log}</span>
-      `;
+      textSpan.className = `line-text ${cls}`;
+      textSpan.textContent = entry.log;
+
+      line.appendChild(timeSpan);
+      line.appendChild(textSpan);
       terminalBody.appendChild(line);
     });
     const lc = document.getElementById('logCount');
@@ -894,12 +1083,12 @@ function applyStats(data) {
 let evtSource;
 function connectSSE() {
   if (evtSource) evtSource.close();
-  evtSource = new EventSource('/?command=/logs&stream=1');
+  evtSource = new EventSource('/api/stream');
   evtSource.onmessage = (event) => {
     try {
       const data = JSON.parse(event.data);
       applyStats(data);
-    } catch(e) {}
+    } catch (e) {}
   };
   evtSource.onerror = () => {
     evtSource.close();
@@ -908,58 +1097,209 @@ function connectSSE() {
 }
 connectSSE();
 
-// Start Button Action
-if (startBtn) {
-  startBtn.addEventListener('click', async () => {
-    const link = targetInput.value.trim();
-    if (!link) {
-      showToast('Please enter a target', 'error');
+async function loadRuntimeConfig() {
+  try {
+    const res = await fetch('/api/config');
+    if (!res.ok) return;
+    const cfg = await res.json();
+    if (cfg.categories && categorySelect) {
+      categorySelect.innerHTML = '';
+      cfg.categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = cat.label;
+        categorySelect.appendChild(opt);
+      });
+    }
+    if (cfg.operator_key_required && operatorKeyGroup) {
+      operatorKeyGroup.classList.remove('hidden');
+    }
+    const tb = document.getElementById('cfgTelegramBot');
+    const wh = document.getElementById('cfgWebhook');
+    const ok = document.getElementById('cfgOperatorKey');
+    const rl = document.getElementById('cfgRateLimit');
+    if (tb) tb.textContent = cfg.integrations?.telegram_bot_configured ? 'Configured' : 'Not Set';
+    if (wh) wh.textContent = cfg.integrations?.webhook_configured ? 'Configured' : 'Not Set';
+    if (ok) ok.textContent = cfg.operator_key_required ? 'Enabled' : 'Open (Disabled)';
+    if (rl) rl.textContent = `${cfg.cooldown_seconds}s / ${cfg.max_reports_per_hour}/hr`;
+  } catch (e) {
+    // Non-fatal UI config load error
+  }
+}
+loadRuntimeConfig();
+
+async function loadHistory() {
+  if (!historyContainer) return;
+  try {
+    const res = await fetch('/api/reports?limit=25');
+    if (!res.ok) return;
+    const json = await res.json();
+    const reports = json.reports || [];
+    if (reports.length === 0) {
+      historyContainer.innerHTML = `
+        <div style="background:var(--bg-glass); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:var(--radius-xl); padding:80px 20px; text-align:center;">
+          <i class="fa-solid fa-box-open" style="font-size:56px; color:var(--text-dark); margin-bottom:24px;"></i>
+          <p style="color:var(--text-muted); font-size:18px;">No authorized reports recorded yet.</p>
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="switchPage('engine')">
+            <i class="fa-solid fa-plus"></i> New Authorized Report
+          </button>
+        </div>`;
       return;
     }
-    
-    startBtn.disabled = true;
-    startBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Engaging...`;
-    
+
+    const list = document.createElement('div');
+    list.className = 'history-list';
+    reports.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'history-card';
+
+      const top = document.createElement('div');
+      top.style.cssText = 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;';
+      const title = document.createElement('strong');
+      title.textContent = `${item.id} — @${item.target} (${item.category_label})`;
+      const status = document.createElement('span');
+      status.className = 'badge-live';
+      status.textContent = item.dispatch_status.toUpperCase();
+      top.appendChild(title);
+      top.appendChild(status);
+
+      const meta = document.createElement('div');
+      meta.style.cssText = 'font-size:13px; color:var(--text-muted); font-family:"JetBrains Mono", monospace;';
+      meta.textContent = `${item.created_at} | Reporter: ${item.reporter_name} (${item.reporter_email})`;
+
+      const body = document.createElement('p');
+      body.style.cssText = 'color:var(--text-main); font-size:14px; line-height:1.5;';
+      body.textContent = item.details;
+
+      const summary = document.createElement('div');
+      summary.style.cssText = 'font-size:13px; color:var(--accent-cyan);';
+      summary.textContent = item.dispatch_summary;
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(body);
+      card.appendChild(summary);
+      list.appendChild(card);
+    });
+    historyContainer.innerHTML = '';
+    historyContainer.appendChild(list);
+  } catch (e) {
+    showToast('Could not load audit history', 'error');
+  }
+}
+
+if (refreshHistoryBtn) {
+  refreshHistoryBtn.addEventListener('click', loadHistory);
+}
+document.querySelectorAll('.nav-item').forEach(item => {
+  if (item.dataset.page === 'history') {
+    item.addEventListener('click', loadHistory);
+  }
+});
+
+function gatherPayload() {
+  return {
+    target: targetInput ? targetInput.value.trim() : '',
+    category: categorySelect ? categorySelect.value : 'spam',
+    reporter_email: reporterEmailInput ? reporterEmailInput.value.trim() : '',
+    reporter_name: reporterNameInput ? reporterNameInput.value.trim() : '',
+    evidence_url: evidenceUrlInput ? evidenceUrlInput.value.trim() : '',
+    details: detailsInput ? detailsInput.value.trim() : '',
+    authorized: authConfirmCheckbox ? authConfirmCheckbox.checked : false
+  };
+}
+
+function renderPackageResult(title, subtitle, badgeText, pkg) {
+  if (!reportResultPanel) return;
+  reportResultPanel.classList.remove('hidden');
+  if (resultTitle) resultTitle.textContent = title;
+  if (resultSubtitle) resultSubtitle.textContent = subtitle;
+  if (resultBadge) resultBadge.textContent = badgeText;
+  if (resultPackageText) resultPackageText.textContent = pkg.formatted_text || '';
+  if (officialSupportLink && pkg.telegram_support_url) {
+    officialSupportLink.href = pkg.telegram_support_url;
+  }
+  if (officialMailtoLink && pkg.abuse_mailto_url) {
+    officialMailtoLink.href = pkg.abuse_mailto_url;
+  }
+}
+
+if (copyPackageBtn) {
+  copyPackageBtn.addEventListener('click', async () => {
+    const text = resultPackageText ? resultPackageText.textContent : '';
+    if (!text) return;
     try {
-      const res = await fetch(`/?link=${encodeURIComponent(link)}&command=/start`);
+      await navigator.clipboard.writeText(text);
+      showToast('Report package copied to clipboard', 'success');
+    } catch (e) {
+      showToast('Clipboard permission denied', 'error');
+    }
+  });
+}
+
+if (previewBtn) {
+  previewBtn.addEventListener('click', async () => {
+    previewBtn.disabled = true;
+    try {
+      const res = await fetch('/api/reports/preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(gatherPayload())
+      });
       const json = await res.json();
-      
-      if (json.status === 'success') {
-        showToast('Engine started!', 'success');
-        if (terminalBody) terminalBody.innerHTML = '';
-        lastSeq = 0;
+      if (res.ok && json.status === 'success') {
+        renderPackageResult(
+          `Preview for @${json.validated.target}`,
+          `${json.validated.category_label} — review before authorizing submission.`,
+          'PREVIEW',
+          json.package
+        );
+        showToast('Preview generated', 'success');
       } else {
-        showToast(json.message || 'Failed', 'error');
+        showToast(json.message || 'Validation error', 'error');
       }
-    } catch (err) {
-      showToast('Network error', 'error');
+    } catch (e) {
+      showToast('Network error while previewing', 'error');
     } finally {
-      startBtn.disabled = false;
-      startBtn.innerHTML = `<i class="fa-solid fa-play"></i> Engage`;
+      previewBtn.disabled = false;
     }
   });
 }
 
-// Stop Button Action
-if (stopBtn) {
-  stopBtn.addEventListener('click', async () => {
+if (submitBtn) {
+  submitBtn.addEventListener('click', async () => {
+    const headers = { 'Content-Type': 'application/json' };
+    if (operatorKeyInput && operatorKeyInput.value.trim()) {
+      headers['X-Operator-Key'] = operatorKeyInput.value.trim();
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
     try {
-      const res = await fetch('/?command=/stop');
+      const res = await fetch('/api/reports/submit', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(gatherPayload())
+      });
       const json = await res.json();
-      if (json.status === 'success') {
-        showToast('Engine stopped', 'success');
+      if (res.ok && json.status === 'success') {
+        showToast(`Authorized report ${json.report.id} recorded`, 'success');
+        renderPackageResult(
+          `Report ${json.report.id} (@${json.report.target})`,
+          json.report.dispatch_summary,
+          json.report.dispatch_status.toUpperCase(),
+          json.report.package
+        );
+        loadHistory();
       } else {
-        showToast(json.message || 'Engine is idle', 'error');
+        showToast(json.message || 'Submission rejected', 'error');
       }
-    } catch (err) {
-      showToast('Network error', 'error');
+    } catch (e) {
+      showToast('Network error while submitting', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Authorized Report`;
     }
-  });
-}
-
-if (targetInput) {
-  targetInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && startBtn) startBtn.click();
   });
 }
 </script>
